@@ -1,0 +1,382 @@
+{
+  "lane": "windows-local",
+  "cases": {
+    "2242": {
+      "sha": "e80befd76eccaa0e50bf97efc2f83ae2130955b5",
+      "completed": 911,
+      "failures": [
+        "tests/test_async_filters.py::test_join_string_list[<lambda>0]",
+        "tests/test_async_filters.py::test_join_string_list[<lambda>1]",
+        "tests/test_security.py::TestStringFormat::test_empty_braces_format",
+        "tests/test_security.py::TestStringFormat::test_safe_format_all_okay",
+        "tests/test_security.py::TestStringFormat::test_safe_format_safety",
+        "tests/test_security.py::TestStringFormatMap::test_safe_format_all_okay"
+      ],
+      "reasons": [
+        {
+          "id": "tests/test_ext.py::TestAutoEscape::test_volatile_scoping",
+          "general_rank": 284,
+          "qeg_rank": 2,
+          "score": 1.0,
+          "risk_hunks": [
+            "src/jinja2/compiler.py:1673+1"
+          ]
+        },
+        {
+          "id": "tests/test_filters.py::TestFilter::test_indent",
+          "general_rank": 3,
+          "qeg_rank": 4,
+          "score": 0.002881844380403458,
+          "risk_hunks": [
+            "src/jinja2/compiler.py:1669+1"
+          ]
+        }
+      ],
+      "observed": [
+        {
+          "arm": "general",
+          "completed": 911,
+          "failures": [
+            "tests/test_async_filters.py::test_join_string_list[<lambda>0]",
+            "tests/test_async_filters.py::test_join_string_list[<lambda>1]",
+            "tests/test_security.py::TestStringFormat::test_empty_braces_format",
+            "tests/test_security.py::TestStringFormat::test_safe_format_all_okay",
+            "tests/test_security.py::TestStringFormat::test_safe_format_safety",
+            "tests/test_security.py::TestStringFormatMap::test_safe_format_all_okay"
+          ],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_inheritance.py::TestInheritance::test_level2",
+            "tests/test_runtime.py::test_loopcontext2",
+            "tests/test_filters.py::TestFilter::test_sort2",
+            "tests/test_async_filters.py::test_groupby[<lambda>0]",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals_override"
+          ],
+          "first_failure_rank": 60,
+          "first_seconds": 13.1666472,
+          "hits": [],
+          "pr": "2242",
+          "prepare_seconds": 1.2e-06,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 12.8346294,
+          "trial": 1,
+          "wall_seconds": 18.126397
+        },
+        {
+          "arm": "qeg",
+          "completed": 911,
+          "failures": [
+            "tests/test_async_filters.py::test_join_string_list[<lambda>0]",
+            "tests/test_async_filters.py::test_join_string_list[<lambda>1]",
+            "tests/test_security.py::TestStringFormat::test_empty_braces_format",
+            "tests/test_security.py::TestStringFormat::test_safe_format_all_okay",
+            "tests/test_security.py::TestStringFormat::test_safe_format_safety",
+            "tests/test_security.py::TestStringFormatMap::test_safe_format_all_okay"
+          ],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_ext.py::TestAutoEscape::test_volatile_scoping",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_inheritance.py::TestInheritance::test_level2",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals",
+            "tests/test_api.py::TestMeta::test_find_refererenced_templates",
+            "tests/test_api.py::TestMeta::test_find_undeclared_variables"
+          ],
+          "first_failure_rank": 65,
+          "first_seconds": 12.4268653,
+          "hits": [],
+          "pr": "2242",
+          "prepare_seconds": 0.560178,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 12.1205981,
+          "trial": 2,
+          "wall_seconds": 18.4451038
+        },
+        {
+          "arm": "qeg",
+          "completed": 911,
+          "failures": [
+            "tests/test_async_filters.py::test_join_string_list[<lambda>0]",
+            "tests/test_async_filters.py::test_join_string_list[<lambda>1]",
+            "tests/test_security.py::TestStringFormat::test_empty_braces_format",
+            "tests/test_security.py::TestStringFormat::test_safe_format_all_okay",
+            "tests/test_security.py::TestStringFormat::test_safe_format_safety",
+            "tests/test_security.py::TestStringFormatMap::test_safe_format_all_okay"
+          ],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_ext.py::TestAutoEscape::test_volatile_scoping",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_inheritance.py::TestInheritance::test_level2",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals",
+            "tests/test_api.py::TestMeta::test_find_refererenced_templates",
+            "tests/test_async_filters.py::test_first[trio-<lambda>1]"
+          ],
+          "first_failure_rank": 40,
+          "first_seconds": 9.7957974,
+          "hits": [],
+          "pr": "2242",
+          "prepare_seconds": 0.7494056,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 9.5857014,
+          "trial": 3,
+          "wall_seconds": 16.8354083
+        },
+        {
+          "arm": "general",
+          "completed": 911,
+          "failures": [
+            "tests/test_async_filters.py::test_join_string_list[<lambda>0]",
+            "tests/test_async_filters.py::test_join_string_list[<lambda>1]",
+            "tests/test_security.py::TestStringFormat::test_empty_braces_format",
+            "tests/test_security.py::TestStringFormat::test_safe_format_all_okay",
+            "tests/test_security.py::TestStringFormat::test_safe_format_safety",
+            "tests/test_security.py::TestStringFormatMap::test_safe_format_all_okay"
+          ],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_runtime.py::test_loopcontext2",
+            "tests/test_filters.py::TestFilter::test_sort2",
+            "tests/test_api.py::TestMeta::test_find_undeclared_variables",
+            "tests/test_inheritance.py::TestInheritance::test_level2_required",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals_override"
+          ],
+          "first_failure_rank": 50,
+          "first_seconds": 15.6326194,
+          "hits": [],
+          "pr": "2242",
+          "prepare_seconds": 9e-07,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 15.3618631,
+          "trial": 4,
+          "wall_seconds": 22.138638
+        }
+      ],
+      "replay": [
+        {
+          "source_trial": 1,
+          "arm": "general",
+          "hits": 0,
+          "first": 13.128551700101259,
+          "wall": 15.685246999207909
+        },
+        {
+          "source_trial": 1,
+          "arm": "qeg",
+          "hits": 0,
+          "first": 13.793063100303774,
+          "wall": 16.337508700315162
+        },
+        {
+          "source_trial": 4,
+          "arm": "general",
+          "hits": 0,
+          "first": 15.503268300003647,
+          "wall": 18.675385700801662
+        },
+        {
+          "source_trial": 4,
+          "arm": "qeg",
+          "hits": 0,
+          "first": 16.19902479993602,
+          "wall": 19.233172399415203
+        }
+      ],
+      "means": {
+        "general": {
+          "hits": 0,
+          "first": 14.3996333,
+          "wall": 20.1325175,
+          "replay_hits": 0,
+          "replay_first": 14.315910000052453,
+          "replay_wall": 17.180316350004787
+        },
+        "qeg": {
+          "hits": 0,
+          "first": 11.11133135,
+          "wall": 17.640256049999998,
+          "replay_hits": 0,
+          "replay_first": 14.996043950119898,
+          "replay_wall": 17.785340549865182
+        }
+      }
+    },
+    "2216": {
+      "sha": "0c1aff2b92ce5d9408073a66fb59165d8c53c351",
+      "completed": 911,
+      "failures": [],
+      "reasons": [
+        {
+          "id": "tests/test_api.py::TestUndefined::test_strict_undefined",
+          "general_rank": 73,
+          "qeg_rank": 2,
+          "score": 0.5,
+          "risk_hunks": [
+            "src/jinja2/compiler.py:1861+4"
+          ]
+        },
+        {
+          "id": "tests/test_lexnparse.py::TestSyntax::test_short_conditional_expression",
+          "general_rank": 599,
+          "qeg_rank": 4,
+          "score": 0.5,
+          "risk_hunks": [
+            "src/jinja2/compiler.py:1861+4"
+          ]
+        }
+      ],
+      "observed": [
+        {
+          "arm": "qeg",
+          "completed": 911,
+          "failures": [],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_lexnparse.py::TestSyntax::test_short_conditional_expression",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_api.py::TestUndefined::test_strict_undefined",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_async_filters.py::test_first[trio-<lambda>1]",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals",
+            "tests/test_async_filters.py::test_groupby[<lambda>0]"
+          ],
+          "first_failure_rank": null,
+          "first_seconds": null,
+          "hits": [],
+          "pr": "2216",
+          "prepare_seconds": 0.4960497,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 14.958613,
+          "trial": 1,
+          "wall_seconds": 23.1494706
+        },
+        {
+          "arm": "general",
+          "completed": 911,
+          "failures": [],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_inheritance.py::TestInheritance::test_level2",
+            "tests/test_async_filters.py::test_groupby[<lambda>0]",
+            "tests/test_api.py::TestMeta::test_find_undeclared_variables",
+            "tests/test_runtime.py::test_loopcontext2",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals_override"
+          ],
+          "first_failure_rank": null,
+          "first_seconds": null,
+          "hits": [],
+          "pr": "2216",
+          "prepare_seconds": 1e-06,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 18.9747534,
+          "trial": 2,
+          "wall_seconds": 24.0579179
+        },
+        {
+          "arm": "general",
+          "completed": 911,
+          "failures": [],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_inheritance.py::TestInheritance::test_level2",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_async_filters.py::test_groupby[<lambda>0]",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals_override",
+            "tests/test_runtime.py::test_loopcontext2",
+            "tests/test_filters.py::TestFilter::test_sort2"
+          ],
+          "first_failure_rank": null,
+          "first_seconds": null,
+          "hits": [],
+          "pr": "2216",
+          "prepare_seconds": 3.4e-06,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 20.1701841,
+          "trial": 3,
+          "wall_seconds": 26.0050635
+        },
+        {
+          "arm": "qeg",
+          "completed": 911,
+          "failures": [],
+          "first8": [
+            "tests/test_filters.py::TestFilter::test_indent_width_string",
+            "tests/test_lexnparse.py::TestSyntax::test_short_conditional_expression",
+            "tests/test_api.py::TestUndefined::test_strict_undefined",
+            "tests/test_filters.py::TestFilter::test_indent_markup_input",
+            "tests/test_filters.py::TestFilter::test_indent",
+            "tests/test_async_filters.py::test_first[trio-<lambda>1]",
+            "tests/test_async.py::TestAsyncImports::test_import_with_globals",
+            "tests/test_inheritance.py::TestInheritance::test_level2"
+          ],
+          "first_failure_rank": null,
+          "first_seconds": null,
+          "hits": [],
+          "pr": "2216",
+          "prepare_seconds": 0.7776129,
+          "roster_sha256": "91fe1a3c7c74d6818b90b2bdba5453a5ffb568e63e67c9949e202ee681eefa2d",
+          "startup_seconds": 25.0988616,
+          "trial": 4,
+          "wall_seconds": 30.8497774
+        }
+      ],
+      "replay": [
+        {
+          "source_trial": 2,
+          "arm": "general",
+          "hits": 0,
+          "first": null,
+          "wall": 21.208338801321762
+        },
+        {
+          "source_trial": 2,
+          "arm": "qeg",
+          "hits": 0,
+          "first": null,
+          "wall": 21.85487040009675
+        },
+        {
+          "source_trial": 3,
+          "arm": "general",
+          "hits": 0,
+          "first": null,
+          "wall": 22.95129450010117
+        },
+        {
+          "source_trial": 3,
+          "arm": "qeg",
+          "hits": 0,
+          "first": null,
+          "wall": 23.61780729933371
+        }
+      ],
+      "means": {
+        "general": {
+          "hits": 0,
+          "first": null,
+          "wall": 25.0314907,
+          "replay_hits": 0,
+          "replay_first": null,
+          "replay_wall": 22.079816650711464
+        },
+        "qeg": {
+          "hits": 0,
+          "first": null,
+          "wall": 26.999624,
+          "replay_hits": 0,
+          "replay_first": null,
+          "replay_wall": 22.73633884971523
+        }
+      }
+    }
+  }
+}

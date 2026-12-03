@@ -1,0 +1,79 @@
+name: QEG CIJev stage 1
+on:
+  push:
+    branches: [experiment/qeg-cijev-stage1]
+    paths:
+      - .github/workflows/qeg-cijev-stage1.yml
+      - tools/cijev-stage1/**
+      - docs/evidence/cijev-stage1/manifest.frozen.json
+      - docs/evidence/cijev-stage1/parent-lines.json.gz
+      - docs/evidence/cijev-stage1/22*/**
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Jinja PR ${{ matrix.pr }} (4 workers)
+    runs-on: windows-2022
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pr: '2242'
+            sha: e80befd76eccaa0e50bf97efc2f83ae2130955b5
+          - pr: '2216'
+            sha: 0c1aff2b92ce5d9408073a66fb59165d8c53c351
+    env:
+      PYTHONUTF8: '1'
+      PR_NUMBER: ${{ matrix.pr }}
+      EVIDENCE: docs/evidence/cijev-stage1
+    steps:
+      - name: 凍結した入力の改行を保持
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pallets/jinja
+          ref: ${{ matrix.sha }}
+          fetch-depth: 2
+          path: jinja
+          persist-credentials: false
+      - name: Python 3.11.18とローカル測定と同じ依存を準備
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'python-3.11.18.tar.gz'
+          $download = 'https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz'
+          Invoke-WebRequest -Uri $download -OutFile $archive
+          if ((Get-FileHash -LiteralPath $archive).Hash -ne '2d16757ea05436136798e235dd87ba3f92fc8691d77c9898e6746f26379430c3') { throw 'Python archive hash mismatch' }
+          tar -xf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $python = Join-Path $env:RUNNER_TEMP 'python/python.exe'
+          "STUDY_PYTHON=$python" >> $env:GITHUB_ENV
+          $pins = (Get-Content -Raw -Encoding utf8 "$env:EVIDENCE/inputs.json" | ConvertFrom-Json).packages
+          $requirements = Join-Path $env:RUNNER_TEMP 'study-requirements.txt'
+          $pins.PSObject.Properties | Where-Object Name -ne 'Jinja2' | ForEach-Object { "$($_.Name)==$($_.Value)" } | Set-Content $requirements
+          & $python -m pip install --disable-pip-version-check -r $requirements -e ./jinja
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $python --version
+          & $python -m pip freeze
+      - name: 比較元と事前入力のハッシュを照合
+        env:
+          QEG_STAGE1_SRC_1: ${{ secrets.QEG_STAGE1_SRC_1 }}
+          QEG_STAGE1_SRC_2: ${{ secrets.QEG_STAGE1_SRC_2 }}
+          QEG_STAGE1_SRC_3: ${{ secrets.QEG_STAGE1_SRC_3 }}
+          QEG_STAGE1_SRC_4: ${{ secrets.QEG_STAGE1_SRC_4 }}
+          QEG_STAGE1_SRC_5: ${{ secrets.QEG_STAGE1_SRC_5 }}
+        run: |
+          & $env:STUDY_PYTHON tools/cijev-stage1/hosted.py prepare --evidence $env:EVIDENCE --ci "$env:RUNNER_TEMP/cijev-source"
+      - name: 4ワーカーで各方式2回の全件交差実行
+        run: |
+          & $env:STUDY_PYTHON tools/cijev-stage1/hosted.py run --evidence $env:EVIDENCE --repo jinja --ci "$env:RUNNER_TEMP/cijev-source" --pr $env:PR_NUMBER --output "$env:RUNNER_TEMP/observations"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: observations-${{ matrix.pr }}
+          path: ${{ runner.temp }}/observations/*.json.gz
+          if-no-files-found: error

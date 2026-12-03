@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.1",
+  "profile": "performance",
+  "manifest_id": "eval:qeg-cijev-stage1",
+  "task_id": "qeg-cijev-stage1",
+  "owner": "RNA4219/QEG",
+  "purpose": "comparison",
+  "status": "completed",
+  "freeze_date": "2026-12-03",
+  "hypothesis": "親で変更行を通ったテストを優先すると、実開始8件の失敗捕捉が増える。",
+  "action_delta": "履歴首位を保持し、明示したhunkリスクの逆テスト数の和で2位と4位を選ぶ。",
+  "negative_control": "同一親・同一ファイルだけを変えた成功PR #2216。両方式で同一スイートの成否を照合する。",
+  "identity": {
+    "legacy": {
+      "label": "CIJev --general",
+      "source_path": "RNA4219/jev-local-ci/ci-test-priority",
+      "source_revision": "83938d3bd0430f625fac93e517b5e5bd6e4db495",
+      "source_sha256": "sha256:8d96f0595439a42ce40e7504c2e1404ca443fb55293290fd0745b06dac575e79",
+      "input_sha256": "sha256:97e4a986e8cc3f71fc0ecd6136c808003ff402d44ebec7b92864663cc36c9b8b"
+    },
+    "candidate": {
+      "label": "QEG",
+      "source_path": "tools/cijev-stage1",
+      "source_revision": "e6d25957bfd321fcd6ea4bb5579db4d3182bc9f1+working-tree",
+      "source_sha256": "sha256:9ccdefe21bd2649332fa06a94cefc8fe258508dba11947b79e7fb8bd27831fb1",
+      "input_sha256": "sha256:97e4a986e8cc3f71fc0ecd6136c808003ff402d44ebec7b92864663cc36c9b8b"
+    },
+    "runner": {
+      "id": "study.py + qeg_observe.py",
+      "sha256": "sha256:9ccdefe21bd2649332fa06a94cefc8fe258508dba11947b79e7fb8bd27831fb1"
+    }
+  },
+  "evaluation": {
+    "dataset_id": "pallets/jinja PR 2242, 2216",
+    "dataset_sha256": "sha256:97e4a986e8cc3f71fc0ecd6136c808003ff402d44ebec7b92864663cc36c9b8b",
+    "measurement_unit": "operation",
+    "primary_metric": "qeg_hits_per_failed_run",
+    "model_version": "not_used:explicit_native_QEG_edges",
+    "policy_version": "two-slots-v1",
+    "configuration": {
+      "workers": 4,
+      "distribution": "load",
+      "top_k": 8,
+      "repeats": 2,
+      "first_notice": "wrapper start to controller first failing report",
+      "green_cost": "whole wrapper exit including graph load and scoring",
+      "orders": {
+        "2242": "ABBA",
+        "2216": "BAAB"
+      },
+      "A": "general",
+      "B": "qeg",
+      "selection_inputs": {
+        "2216/context.json.gz": "sha256:2674f5ff277dcb3e57421ae3d007b6e93b6f8c1db91fe6240c5f75922231490d",
+        "2216/graph.json.gz": "sha256:55c3fcfe06942615fe6918c50d43be08f67a9f6381ef9ab56aa0baa42f3e5353",
+        "2216/plan.json.gz": "sha256:4d98e95c29f68b40a51649bf077e618ace6e232e2404d142dec4f0d4e87df2e7",
+        "2242/context.json.gz": "sha256:85a4c71229230699a644164acb152a60d8fef97888d94b241accb19d37a7b798",
+        "2242/graph.json.gz": "sha256:cbe55d21cd2d5dee2e78e95c1b790b88faa4e771d798d07da55124ad61db3011",
+        "2242/plan.json.gz": "sha256:f3feae448ab3e70f51b82788b9845563237d9f0d45e514ca5beb5797368cac69",
+        "parent-lines.json.gz": "sha256:fa34664602c1eeeefd5ff9ea7ceb0f795072ef5037022f56c9bae46afbde9272"
+      },
+      "candidate_sources": {
+        "qeg_observe.py": "sha256:75f3a628017df4cb5f0d34b50915acb298fcaec5350338b3557f639983a3d80e",
+        "qeg_plan.py": "sha256:cd66acf77e8a3259b84de9f3df22238d0ad62a4226a2abdf6397a79dbbfce95d",
+        "study.py": "sha256:ad4abe0b14100bf9915813742021e62297e1856e30428c2e510c4fd836f2089c"
+      },
+      "baseline_bundle": "sorted top-level ci-test-priority/*.py and general-pytest-policy.json",
+      "history_revisions": [
+        "adb14260df3f39bc6124d6f57b900f8565f6a25e",
+        "5932ab0222b701614c0efe095a5e564a4f2d900c"
+      ],
+      "parent": "5ef70112a1ff19c05324ff889dd30405b1002044"
+    }
+  },
+  "external_mutations": {
+    "registry_frozen": true,
+    "submission_frozen": true
+  },
+  "outcome": {
+    "artifact_path": "results.json",
+    "artifact_sha256": "sha256:97280b518ed75f8d5f93518d1d53eac795a7d9fd009aca2c59b5585a71f9f973",
+    "records": 8,
+    "error_count": 0,
+    "timeout_count": 0,
+    "crash_count": 0,
+    "metrics": {
+      "qeg_hits_per_failed_run": 0,
+      "general_hits_per_failed_run": 0,
+      "local_first_delta_seconds": -3.2883019499999993,
+      "local_green_delta_seconds": 1.9681333000000016,
+      "replay_first_delta_seconds": 0.6801339500674448,
+      "replay_green_delta_seconds": 0.6565221990037671
+    }
+  }
+}

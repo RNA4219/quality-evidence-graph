@@ -1,0 +1,74 @@
+{
+  "measurement": "Windowsローカル全件pytest",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.18",
+  "packages": {
+    "attrs": "26.1.0",
+    "babel": "2.19.0",
+    "cffi": "2.1.1",
+    "colorama": "0.4.6",
+    "coverage": "7.18.0",
+    "execnet": "2.1.2",
+    "idna": "3.20",
+    "iniconfig": "2.3.1",
+    "Jinja2": "3.2.0.dev0",
+    "MarkupSafe": "3.0.4",
+    "outcome": "1.3.0.post0",
+    "packaging": "26.4",
+    "pluggy": "1.7.0",
+    "pycparser": "3.12",
+    "Pygments": "2.21.0",
+    "pytest": "9.0.2",
+    "pytest-cov": "7.1.0",
+    "pytest-timeout": "2.4.0",
+    "pytest-xdist": "3.8.0",
+    "PyYAML": "6.0.4",
+    "sniffio": "1.3.1",
+    "sortedcontainers": "2.4.0",
+    "trio": "0.35.0"
+  },
+  "setup": [
+    {
+      "revision": "5ef70112a1ff19c05324ff889dd30405b1002044",
+      "role": "親の行カバレッジ",
+      "upstream_run": null,
+      "tests": 911,
+      "failed": [],
+      "pytest_summary": "911 passed in 42.27s",
+      "raw_trace_sha256": "5100aef7da428686449d7bd957df32de83133465646ea73a07e3dafb5e29193e"
+    },
+    {
+      "revision": "adb14260df3f39bc6124d6f57b900f8565f6a25e",
+      "role": "先行PRの履歴",
+      "upstream_run": 27648328713,
+      "tests": 912,
+      "failed": [],
+      "pytest_summary": "912 passed in 9.47s",
+      "raw_trace_sha256": "828726815adb235d7139913820979bbbdfebf7b25d9bc5900d99a315a3854b26"
+    },
+    {
+      "revision": "5932ab0222b701614c0efe095a5e564a4f2d900c",
+      "role": "先行PRの履歴",
+      "upstream_run": 27934105498,
+      "tests": 913,
+      "failed": [
+        "tests/test_filters.py::TestFilter::test_indent",
+        "tests/test_filters.py::TestFilter::test_indent_markup_input",
+        "tests/test_filters.py::TestFilter::test_indent_width_string"
+      ],
+      "pytest_summary": "3 failed, 910 passed in 12.18s",
+      "raw_trace_sha256": "1cf75d7b71b45c2f8701df09aa641a80a2dd2fb3311b4dbc1c4313963be55fad"
+    }
+  ],
+  "coverage_db_sha256": "32e9d5612c7ad926732dbeb46ddf9fbd4ae72cf7eb6c66ab7d21731b9021d8d1",
+  "unused_screen": {
+    "cijev": "83938d3",
+    "directories": [
+      "experiments",
+      "ci-test-priority"
+    ],
+    "gzip_files": 29,
+    "matched_target_sha_or_run_id": 0,
+    "jinja_registry_audit": []
+  }
+}
