@@ -1,0 +1,63 @@
+{
+  "id": 47143678252,
+  "run_attempt": 1,
+  "head_branch": "experiment/qeg-cijev-stage1",
+  "head_sha": "0599541c0f8fc6c46407725ff374da8ceafb4541",
+  "html_url": "https://github.com/RNA4219/quality-evidence-graph/actions/runs/47143678252",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-03T15:51:54Z",
+  "updated_at": "2026-12-03T15:52:58Z",
+  "jobs": [
+    {
+      "name": "Jinja PR 2242 (4 workers)",
+      "id": 144385742676,
+      "html_url": "https://github.com/RNA4219/quality-evidence-graph/actions/runs/47143678252/job/144385742676",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "windows-2022"
+      ],
+      "started_at": "2026-12-03T15:51:58Z",
+      "completed_at": "2026-12-03T15:52:57Z"
+    },
+    {
+      "name": "Jinja PR 2216 (4 workers)",
+      "id": 144385743449,
+      "html_url": "https://github.com/RNA4219/quality-evidence-graph/actions/runs/47143678252/job/144385743449",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "windows-2022"
+      ],
+      "started_at": "2026-12-03T15:51:58Z",
+      "completed_at": "2026-12-03T15:52:47Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15744689161,
+      "name": "observations-2242",
+      "digest": "sha256:455b4d781e3eecae29fdf31953b24ebcfd297ace1a587cae684a411c8e27386f",
+      "size_in_bytes": 90639,
+      "files": {
+        "2242-1.json.gz": "sha256:0c8cfe6c49bee8a4e964e9905472009b1a4de312f49efea2f508ac8093074cf6",
+        "2242-2.json.gz": "sha256:6795d6fbac17541212a5e128fe46df2f356fc89332961c6224aa51e01c5d3941",
+        "2242-3.json.gz": "sha256:d51846613933a9808311d24ba714c25f8426ac0d32322eb8ac97e18b6c484b56",
+        "2242-4.json.gz": "sha256:a68300c1cbe7bf240b5d6101dca63a0ccdf1e13509762d4cb79e6d1a97a78507"
+      }
+    },
+    {
+      "id": 15744208861,
+      "name": "observations-2216",
+      "digest": "sha256:79fb7961bd230ed2dabb3742fc97740fb3968961c918f8aff801673a43c4a78e",
+      "size_in_bytes": 89428,
+      "files": {
+        "2216-1.json.gz": "sha256:fbb3b575aa8240f47141d06c421d525c3538efcc02c1928524a632357928b3f7",
+        "2216-2.json.gz": "sha256:f2176034acd20a98f880594bb3e069f4dbcf92f072038f1c9176946f6ed8c30f",
+        "2216-3.json.gz": "sha256:f2445e92c609ee807d47a6dfe9e0df0bc40d52acf01bd4580356bc4cfa5c75e3",
+        "2216-4.json.gz": "sha256:871b8c06b2c4306177e9c5e320b56e3d69f64077d513a6c715d310d7b732c890"
+      }
+    }
+  ]
+}
